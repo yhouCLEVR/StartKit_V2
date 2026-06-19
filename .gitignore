@@ -1,0 +1,37 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# build output
+/dist
+/.output
+/.wrangler
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+
+# local env files
+.env
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# Hook runtime state (debounce lock + transcript marker + updater log)
+.claude/hooks/.diagram-update.lock
+.claude/hooks/.diagram-update.state
+.claude/hooks/.diagram-update.log
+
+# bun
+bun.lockb
+
+# claude code local settings
+.claude/settings.local.json

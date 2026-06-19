@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Repo-native pre-commit gate so HUMAN commits (made outside Claude Code) get
+# the same checks the agent's Stop hook enforces. The Claude-side hooks in
+# .claude/hooks/ only run inside Claude Code sessions — without this, a
+# terminal `git commit` bypasses every check.
+#
+# Activated automatically by `bun install` (the package.json "prepare" script
+# runs `git config core.hooksPath .githooks`), or manually:
+#   git config core.hooksPath .githooks
+set -euo pipefail
+
+echo "pre-commit: typecheck…"
+bun run typecheck
+
+echo "pre-commit: lint…"
+bun run lint
+
+echo "pre-commit: tests…"
+bun run test
